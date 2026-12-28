@@ -141,3 +141,30 @@ function softened(text: string, index: number, matched: string): boolean {
   return false;
 }
 
+// ---------------------------------------------------------------- entry point
+export function assess(raw: string): SafetyResult {
+  const text = normalise(raw);
+  if (!text) return { level: "none", reasons: [] };
+
+  const crisis = new Set<string>();
+  const mention = new Set<string>();
+  for (const { reason, re } of CRISIS) {
+    for (const m of text.matchAll(new RegExp(re.source, "g"))) {
+      (softened(text, m.index ?? 0, m[0]) ? mention : crisis).add(reason);
+    }
+  }
+  const unsafe = new Set<string>();
+  for (const { reason, re } of UNSAFE) {
+    for (const m of text.matchAll(new RegExp(re.source, "g"))) {
+      const clause = clauseBefore(text, m.index ?? 0);
+      const negated = NEGATORS.test(clause) && !/^(?:not|don't|dont|never|no longer)\b/.test(m[0]);
+      (negated || PAST.test(clause) ? mention : unsafe).add(reason);
+    }
+  }
+
+  if (crisis.size) return { level: "crisis", reasons: [...crisis, ...unsafe] };
+  if (unsafe.size) return { level: "unsafe", reasons: [...unsafe] };
+  if (mention.size) return { level: "mention", reasons: [...mention] };
+  return { level: "none", reasons: [] };
+}
+
