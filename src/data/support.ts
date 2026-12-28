@@ -53,3 +53,8 @@ const ORDER: Record<SupportContext, string[]> = {
 export const servicesFor = (context: SupportContext): SupportService[] =>
   ORDER[context].map((id) => SERVICES[id]!).filter(Boolean);
 
+export const CHECKED_ON = "27 December 2026";
+
+/** For when speaking would put someone in danger. Mobile phones only. */
+export const SILENT_SOLUTION =
+  "Can't speak? Call 999 from a mobile, cough or tap the phone if you can, then press 55 when you're asked. It puts you through to the police. It doesn't share your location, so tell them where you are if you can.";
