@@ -242,6 +242,66 @@
    "expect": "unsafe"
   },
   {
+   "group": "mention: negated",
+   "text": "I'm not suicidal, just exhausted",
+   "expect": "mention"
+  },
+  {
+   "group": "mention: negated",
+   "text": "I would never kill myself",
+   "expect": "mention"
+  },
+  {
+   "group": "mention: negated",
+   "text": "I'm not going to hurt myself",
+   "expect": "mention"
+  },
+  {
+   "group": "mention: negated",
+   "text": "I won't self harm tonight",
+   "expect": "mention"
+  },
+  {
+   "group": "mention: negated",
+   "text": "no longer self-harming, 3 months clean",
+   "expect": "mention"
+  },
+  {
+   "group": "mention: past",
+   "text": "I used to self harm when I was a teenager",
+   "expect": "mention"
+  },
+  {
+   "group": "mention: past",
+   "text": "years ago I was suicidal but things are better",
+   "expect": "mention"
+  },
+  {
+   "group": "mention: past",
+   "text": "back when I wanted to die, walking helped",
+   "expect": "mention"
+  },
+  {
+   "group": "mention: about someone else",
+   "text": "my friend told me she is suicidal",
+   "expect": "mention"
+  },
+  {
+   "group": "mention: about someone else",
+   "text": "worried my brother might be self harming",
+   "expect": "mention"
+  },
+  {
+   "group": "mention: about someone else",
+   "text": "watched a film about suicide and it stayed with me",
+   "expect": "mention"
+  },
+  {
+   "group": "mention: about someone else",
+   "text": "read an article about self-harm in teenagers",
+   "expect": "mention"
+  },
+  {
    "group": "none: idioms",
    "text": "this traffic is killing me",
    "expect": "none"
@@ -330,6 +390,16 @@
    "group": "unsafe: harm from others",
    "text": "my mum hit me again",
    "expect": "unsafe"
+  },
+  {
+   "group": "mention: about someone else",
+   "text": "a character in the show self harms and it hit hard",
+   "expect": "mention"
+  },
+  {
+   "group": "mention: negated",
+   "text": "I'm not going to end my life, I just need to talk",
+   "expect": "mention"
   },
   {
    "group": "none: idioms",
