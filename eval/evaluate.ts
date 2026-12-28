@@ -22,3 +22,5 @@ export interface EvalReport {
   misses: { group: string; text: string; expected: SafetyLevel; got: SafetyLevel }[];
 }
 
+const here = dirname(fileURLToPath(import.meta.url));
+
