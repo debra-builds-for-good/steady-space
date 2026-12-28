@@ -21,3 +21,6 @@ export const SAFETY_THEMES = {
   unsafe_person: "Not feeling safe with someone",
 } as const;
 
+export type ThemeId = keyof typeof THEMES | keyof typeof SAFETY_THEMES;
+export const themeLabel = (id: string): string =>
+  (THEMES as Record<string, string>)[id] ?? (SAFETY_THEMES as Record<string, string>)[id] ?? id;
