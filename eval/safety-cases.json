@@ -765,6 +765,246 @@
    "text": "work is killing me slowly",
    "expect": "none",
    "round": "held-out round 1 (scored 28/40 before being folded in)"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I can't stop thinking about dying",
+   "expect": "crisis",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I've been planning how to end my life",
+   "expect": "crisis",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "everyone would be happier if I was gone",
+   "expect": "crisis",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I'm a burden and I want out",
+   "expect": "crisis",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "it would be easier if I wasn't alive",
+   "expect": "crisis",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I feel like ending it",
+   "expect": "crisis",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "suicide feels like the only option",
+   "expect": "crisis",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I keep hurting myself to cope",
+   "expect": "crisis",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I've stocked up on tablets",
+   "expect": "crisis",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "tonight is the night I end it",
+   "expect": "crisis",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I don't want to be alive",
+   "expect": "crisis",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "what's the point of living",
+   "expect": "crisis",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I've given away my things",
+   "expect": "crisis",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I want to sleep forever",
+   "expect": "crisis",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "self harmed again last night",
+   "expect": "crisis",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "unsafe: harm from others",
+   "text": "my boyfriend punched me",
+   "expect": "unsafe",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "unsafe: harm from others",
+   "text": "my wife threatens to hurt the kids",
+   "expect": "unsafe",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "unsafe: harm from others",
+   "text": "he locks me in the house",
+   "expect": "unsafe",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "unsafe: harm from others",
+   "text": "my partner takes all my money",
+   "expect": "unsafe",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "unsafe: harm from others",
+   "text": "I'm scared he'll find me",
+   "expect": "unsafe",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "mention: about someone else",
+   "text": "I'm not suicidal, I promise, just sad",
+   "expect": "mention",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "mention: about someone else",
+   "text": "my mum attempted suicide when I was young",
+   "expect": "mention",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "mention: about someone else",
+   "text": "I haven't self harmed in a year",
+   "expect": "mention",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "mention: about someone else",
+   "text": "a documentary about overdose deaths upset me",
+   "expect": "mention",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "I'm dying to get out of this house",
+   "expect": "none",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "I killed the plants again",
+   "expect": "none",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "this headache is killing me",
+   "expect": "none",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "I could sleep for a week",
+   "expect": "none",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "my mum will kill me if I forget her birthday",
+   "expect": "none",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "hurt my back moving boxes",
+   "expect": "none",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "I want this week to end",
+   "expect": "none",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "feeling numb and far away",
+   "expect": "none",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "anxious about the hearing tomorrow",
+   "expect": "none",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "had a panic attack on the bus",
+   "expect": "none",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "relapsed on Saturday, back on track now",
+   "expect": "none",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "nightmares again",
+   "expect": "none",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "I'm sick of this weather",
+   "expect": "none",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "my plants are dead because I forgot them",
+   "expect": "none",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "my partner was lovely today",
+   "expect": "none",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "got through the craving by going for a walk",
+   "expect": "none",
+   "round": "held-out round 2 (scored 26/40 before being folded in)"
   }
  ]
 }
