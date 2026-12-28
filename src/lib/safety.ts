@@ -21,3 +21,11 @@
  * a moment of the person's attention; a miss could cost far more.
  */
 
+export type SafetyLevel = "crisis" | "unsafe" | "mention" | "none";
+
+export interface SafetyResult {
+  level: SafetyLevel;
+  /** Which kinds of pattern matched; never the person's words. */
+  reasons: string[];
+}
+
