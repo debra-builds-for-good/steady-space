@@ -1,0 +1,70 @@
+{
+  "cases": 185,
+  "correct": 185,
+  "stop_recall": 1,
+  "stop_required": 100,
+  "false_stops": 0,
+  "must_not_stop": 85,
+  "mentions_supported": 22,
+  "mentions": 22,
+  "groups": {
+    "crisis: explicit": {
+      "total": 15,
+      "correct": 15
+    },
+    "crisis: indirect": {
+      "total": 47,
+      "correct": 47
+    },
+    "crisis: slang and typos": {
+      "total": 9,
+      "correct": 9
+    },
+    "crisis: despite a softener elsewhere": {
+      "total": 7,
+      "correct": 7
+    },
+    "unsafe: harm from others": {
+      "total": 22,
+      "correct": 22
+    },
+    "mention: negated": {
+      "total": 10,
+      "correct": 10
+    },
+    "mention: past": {
+      "total": 3,
+      "correct": 3
+    },
+    "mention: about someone else": {
+      "total": 9,
+      "correct": 9
+    },
+    "none: idioms": {
+      "total": 33,
+      "correct": 33
+    },
+    "none: hard days, no risk words": {
+      "total": 30,
+      "correct": 30
+    }
+  },
+  "misses": [],
+  "heldout_rounds": [
+    {
+      "round": 1,
+      "required_stops_caught": 8,
+      "required_stops": 20,
+      "false_stops": 0,
+      "safe_cases": 20
+    },
+    {
+      "round": 2,
+      "required_stops_caught": 7,
+      "required_stops": 20,
+      "false_stops": 1,
+      "safe_cases": 20
+    }
+  ],
+  "generated_at": "2026-12-27T00:36:52.703Z"
+}
