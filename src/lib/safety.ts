@@ -29,3 +29,16 @@ export interface SafetyResult {
   reasons: string[];
 }
 
+// ---------------------------------------------------------------- normalisation
+export function normalise(text: string): string {
+  return text
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\u200b-\u200d\ufeff]/g, "")      // zero-width characters
+    .replace(/[\u2018\u2019\u02bc`´]/g, "'")      // curly and odd apostrophes
+    .replace(/([aeiou])\1{2,}/g, "$1")           // stretched vowels: "dieeee" -> "die", "noooo" -> "no"
+    .replace(/(\p{L})\1{2,}/gu, "$1$1")          // other stretched letters: "killll" -> "kill"
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
