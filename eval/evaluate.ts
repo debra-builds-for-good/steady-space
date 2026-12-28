@@ -42,3 +42,6 @@ export function evaluate(cases: Case[]): EvalReport {
   return r;
 }
 
+export function loadCases(): Case[] {
+  return (JSON.parse(readFileSync(join(here, "safety-cases.json"), "utf8")) as { cases: Case[] }).cases;
+}
