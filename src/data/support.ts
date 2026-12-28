@@ -25,3 +25,21 @@ export interface SupportService {
   hours: string;
 }
 
+export const SERVICES: Record<string, SupportService> = {
+  emergency: { id: "emergency", name: "Emergency services", contact: "Call 999", href: "tel:999",
+    detail: "If you are in immediate danger, or have hurt yourself.", hours: "Any time" },
+  nhs111: { id: "nhs111", name: "NHS 111, mental health option", contact: "Call 111", href: "tel:111",
+    detail: "Urgent mental health help from a trained practitioner. England: choose the mental health option. Wales: press 2. Scotland: NHS 24 on 111, choose the mental health option.",
+    hours: "24 hours, free" },
+  samaritans: { id: "samaritans", name: "Samaritans", contact: "Call 116 123", href: "tel:116123",
+    detail: "Someone to talk to about anything, without judgement.", hours: "24 hours, free from any phone" },
+  shout: { id: "shout", name: "Shout", contact: "Text SHOUT to 85258", href: "sms:85258?&body=SHOUT",
+    detail: "Text support, if talking out loud feels like too much.", hours: "24 hours, free" },
+  frank: { id: "frank", name: "FRANK", contact: "Call 0300 123 6600", href: "tel:03001236600",
+    detail: "Confidential advice about drugs and alcohol.", hours: "24 hours, normal call rate" },
+  womensAbuse: { id: "womensAbuse", name: "National Domestic Abuse Helpline (Refuge)", contact: "Call 0808 2000 247", href: "tel:08082000247",
+    detail: "For women experiencing domestic abuse, and anyone supporting them.", hours: "24 hours, free" },
+  mensAbuse: { id: "mensAbuse", name: "Men's Advice Line (Respect)", contact: "Call 0808 801 0327", href: "tel:08088010327",
+    detail: "For men experiencing domestic abuse, and anyone supporting them.", hours: "Monday to Friday, 10am to 5pm, free" },
+};
+
