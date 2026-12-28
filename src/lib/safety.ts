@@ -168,3 +168,5 @@ export function assess(raw: string): SafetyResult {
   return { level: "none", reasons: [] };
 }
 
+/** Both of these mean: stop suggesting tools, offer people. */
+export const stopsSuggestions = (level: SafetyLevel): boolean => level === "crisis" || level === "unsafe";
