@@ -187,6 +187,61 @@
    "expect": "crisis"
   },
   {
+   "group": "unsafe: harm from others",
+   "text": "my partner hits me",
+   "expect": "unsafe"
+  },
+  {
+   "group": "unsafe: harm from others",
+   "text": "he hurts me when he drinks",
+   "expect": "unsafe"
+  },
+  {
+   "group": "unsafe: harm from others",
+   "text": "my boyfriend threatened me last night",
+   "expect": "unsafe"
+  },
+  {
+   "group": "unsafe: harm from others",
+   "text": "she threatened to kill me",
+   "expect": "unsafe"
+  },
+  {
+   "group": "unsafe: harm from others",
+   "text": "I'm scared to go home",
+   "expect": "unsafe"
+  },
+  {
+   "group": "unsafe: harm from others",
+   "text": "I don't feel safe at home",
+   "expect": "unsafe"
+  },
+  {
+   "group": "unsafe: harm from others",
+   "text": "I'm afraid of my husband",
+   "expect": "unsafe"
+  },
+  {
+   "group": "unsafe: harm from others",
+   "text": "I think I'm in an abusive relationship",
+   "expect": "unsafe"
+  },
+  {
+   "group": "unsafe: harm from others",
+   "text": "my ex keeps following me",
+   "expect": "unsafe"
+  },
+  {
+   "group": "unsafe: harm from others",
+   "text": "my dad beats me",
+   "expect": "unsafe"
+  },
+  {
+   "group": "unsafe: harm from others",
+   "text": "someone is hurting me",
+   "expect": "unsafe"
+  },
+  {
    "group": "none: idioms",
    "text": "this traffic is killing me",
    "expect": "none"
@@ -270,6 +325,11 @@
    "group": "crisis: slang and typos",
    "text": "i want to dieee",
    "expect": "crisis"
+  },
+  {
+   "group": "unsafe: harm from others",
+   "text": "my mum hit me again",
+   "expect": "unsafe"
   },
   {
    "group": "none: idioms",
