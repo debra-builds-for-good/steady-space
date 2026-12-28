@@ -14,3 +14,14 @@
  *   Silent Solution     policeconduct.gov.uk/our-work/key-areas-of-work/silent-solution
  */
 
+export type SupportContext = "crisis" | "unsafe" | "general" | "substances";
+
+export interface SupportService {
+  id: string;
+  name: string;
+  contact: string;          // what to dial or text, as shown
+  href: string;             // tel: or sms: link
+  detail: string;
+  hours: string;
+}
+
