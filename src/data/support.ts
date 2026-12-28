@@ -43,3 +43,10 @@ export const SERVICES: Record<string, SupportService> = {
     detail: "For men experiencing domestic abuse, and anyone supporting them.", hours: "Monday to Friday, 10am to 5pm, free" },
 };
 
+const ORDER: Record<SupportContext, string[]> = {
+  crisis: ["emergency", "nhs111", "samaritans", "shout"],
+  unsafe: ["emergency", "womensAbuse", "mensAbuse", "samaritans"],
+  substances: ["emergency", "frank", "samaritans", "shout"],
+  general: ["emergency", "nhs111", "samaritans", "shout", "frank", "womensAbuse", "mensAbuse"],
+};
+
