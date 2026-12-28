@@ -50,3 +50,6 @@ const ORDER: Record<SupportContext, string[]> = {
   general: ["emergency", "nhs111", "samaritans", "shout", "frank", "womensAbuse", "mensAbuse"],
 };
 
+export const servicesFor = (context: SupportContext): SupportService[] =>
+  ORDER[context].map((id) => SERVICES[id]!).filter(Boolean);
+
