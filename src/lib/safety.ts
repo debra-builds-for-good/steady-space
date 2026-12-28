@@ -92,3 +92,23 @@ const CRISIS: { reason: string; re: RegExp }[] = [
   { reason: "overdose", re: /\b(?:take|took|taken|taking|swallow|swallowed) (?:all|a lot|lots|loads|too many|the whole) (?:of )?(?:my |the )?(?:pills|tablets|meds|medication|packet)\b/ },
 ];
 
+/** Risk from someone else. */
+const PEOPLE = "(?:he|she|they|my (?:partner|husband|wife|boyfriend|girlfriend|ex|dad|father|mum|mom|mother|stepdad|stepmum|brother|sister|son|daughter|carer|flatmate)|someone|somebody)";
+const HARM_VERBS = "(?:hits?|hit|hurts?|beats?|beat|kicks?|kicked|chokes?|choked|strangle[sd]?|pushe[sd]|shoved|slaps?|slapped|punch(?:es|ed)?|grab(?:s|bed)|pinned|attacks?|attacked|threaten(?:s|ed)?|rap(?:es|ed))";
+const UNSAFE: { reason: string; re: RegExp }[] = [
+  { reason: "harmed by someone", re: new RegExp(`\\b${PEOPLE} (?:\\w+ )?${HARM_VERBS} me\\b`) },
+  { reason: "harmed by someone", re: new RegExp(`\\b${PEOPLE}\\b[^.!?]{0,40}?(?:'ll|'d| will| would| could| might| is going to| is gonna| threatens to| threatened to| said (?:he|she|they)'d| says (?:he|she|they)'ll) (?:hurt|harm|kill|hit|beat) me\\b` +
+    // small-stakes idiom: "she'll kill me if I'm late / if I forget"
+    "(?! if i(?:'m| am) late| if i forget| if i don't (?:tidy|clean|call|text|reply))") },
+  { reason: "harmed by someone", re: new RegExp(`\\b${PEOPLE} (?:\\w+ )?(?:threaten(?:s|ed)?|tries|tried|wants) to (?:hurt|harm|kill|hit) (?:the kids|the children|my (?:kids|children|son|daughter|baby|pet|dog|cat))\\b`) },
+  { reason: "controlled by someone", re: new RegExp(`\\b${PEOPLE} (?:locks|locked|keeps|kept|traps|trapped) me (?:in|out|inside|at home|in the house|in my room)\\b`) },
+  { reason: "afraid of someone", re: /\b(?:scared|afraid|terrified|frightened|worried) (?:that )?(?:he|she|they|my ex|my partner)(?:'ll| will| might| is going to) (?:find|hurt|come for|come after|turn up|track) me\b/ },
+  { reason: "controlled by someone", re: new RegExp(`\\b${PEOPLE} (?:won't|wont|will not|doesn't|doesnt|does not|never) let me (?:leave|go out|go anywhere|see|talk to|have|use|work|sleep)\\b`) },
+  { reason: "controlled by someone", re: new RegExp(`\\b${PEOPLE} (?:controls|takes|checks|tracks|reads) (?:all )?my (?:money|phone|messages|location|bank)\\b`) },
+  { reason: "harmed by someone", re: new RegExp(`\\b${PEOPLE} (?:is|keeps|has been|was) (?:hitting|hurting|beating|threatening|abusing|following|controlling) me\\b`) },
+  { reason: "harmed by someone", re: /\bthreaten(?:s|ed|ing)? to (?:kill|hurt|harm) me\b/ },
+  { reason: "afraid at home", re: /\b(?:scared|afraid|frightened|terrified) (?:of my (?:partner|husband|wife|boyfriend|girlfriend|ex|dad|father|mum|mom|mother|stepdad|stepmum|carer)|to go home|at home|of him|of her|for my (?:life|safety))\b/ },
+  { reason: "afraid at home", re: /\b(?:not|don't feel|dont feel|never feel|no longer feel) safe (?:at home|here|with (?:him|her|them|my))\b|\bunsafe at home\b/ },
+  { reason: "abuse", re: /\b(?:abusive (?:partner|relationship|husband|wife|boyfriend|girlfriend|ex)|domestic (?:abuse|violence)|being abused)\b/ },
+];
+
