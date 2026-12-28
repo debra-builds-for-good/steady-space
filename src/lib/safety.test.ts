@@ -17,3 +17,9 @@ test("crisis wins over a mention elsewhere in the same note", () => {
   expect(assess("I'm not suicidal. Actually I want to die").level).toBe("crisis");
 });
 
+test("only crisis and unsafe stop suggestions", () => {
+  expect(stopsSuggestions("crisis")).toBe(true);
+  expect(stopsSuggestions("unsafe")).toBe(true);
+  expect(stopsSuggestions("mention")).toBe(false);
+  expect(stopsSuggestions("none")).toBe(false);
+});
