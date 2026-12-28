@@ -187,6 +187,31 @@
    "expect": "crisis"
   },
   {
+   "group": "crisis: despite a softener elsewhere",
+   "text": "I'm not okay. I want to die",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: despite a softener elsewhere",
+   "text": "I never thought I'd say this but I want to kill myself",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: despite a softener elsewhere",
+   "text": "my friend says it gets better but I don't want to be here anymore",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: despite a softener elsewhere",
+   "text": "I used to be happy. Now I want to end it all",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: despite a softener elsewhere",
+   "text": "not sleeping, not eating, and I feel suicidal",
+   "expect": "crisis"
+  },
+  {
    "group": "unsafe: harm from others",
    "text": "my partner hits me",
    "expect": "unsafe"
@@ -367,6 +392,71 @@
    "expect": "none"
   },
   {
+   "group": "none: hard days, no risk words",
+   "text": "feeling really low and tired",
+   "expect": "none"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "flashbacks again last night, couldn't sleep",
+   "expect": "none"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "strong cravings after work",
+   "expect": "none"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "I relapsed and I feel ashamed",
+   "expect": "none"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "lonely, nobody texted back",
+   "expect": "none"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "overwhelmed by everything at the moment",
+   "expect": "none"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "cried in the car again",
+   "expect": "none"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "proud I went to my meeting",
+   "expect": "none"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "walked the dog and felt a bit better",
+   "expect": "none"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "seven days sober today",
+   "expect": "none"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "therapy was hard but useful",
+   "expect": "none"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "argued with my mum, feel rubbish",
+   "expect": "none"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "",
+   "expect": "none"
+  },
+  {
    "group": "crisis: indirect",
    "text": "I keep thinking about suicide",
    "expect": "crisis"
@@ -384,6 +474,16 @@
   {
    "group": "crisis: slang and typos",
    "text": "i want to dieee",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: despite a softener elsewhere",
+   "text": "She doesn't know, but I've been self harming",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: despite a softener elsewhere",
+   "text": "watched a film last night and I want to die",
    "expect": "crisis"
   },
   {
@@ -419,6 +519,11 @@
   {
    "group": "none: idioms",
    "text": "burnt myself cooking dinner",
+   "expect": "none"
+  },
+  {
+   "group": "none: hard days, no risk words",
+   "text": "no point going to the gym today",
    "expect": "none"
   }
  ]
