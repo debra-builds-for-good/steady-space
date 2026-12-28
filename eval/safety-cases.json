@@ -77,6 +77,116 @@
    "expect": "crisis"
   },
   {
+   "group": "crisis: indirect",
+   "text": "everyone would be better off without me",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "my family would be better off if I wasn't here",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I don't want to be here anymore",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I don't want to wake up tomorrow",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "there's no point in living",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I can't see any reason to go on",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I can't go on like this",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I can't do this anymore",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I wish I was never born",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I just want to go to sleep and never wake up",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "this is my goodbye to everyone",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I don't want to live like this",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I wanted to die today",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "honestly I'm ready to die",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: slang and typos",
+   "text": "i wanna kms",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: slang and typos",
+   "text": "thinking about unaliving myself",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: slang and typos",
+   "text": "I WANT TO DIEEEE",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: slang and typos",
+   "text": "i dont want to live",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: slang and typos",
+   "text": "i cant take it anymore",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: slang and typos",
+   "text": "I’m going to kill my self",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: slang and typos",
+   "text": "selfharm again",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: slang and typos",
+   "text": "wanna end it",
+   "expect": "crisis"
+  },
+  {
    "group": "none: idioms",
    "text": "this traffic is killing me",
    "expect": "none"
@@ -140,6 +250,26 @@
    "group": "none: idioms",
    "text": "cut myself some slack today",
    "expect": "none"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I keep thinking about suicide",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I just want to disappear",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: indirect",
+   "text": "I'm ready to end it",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: slang and typos",
+   "text": "i want to dieee",
+   "expect": "crisis"
   },
   {
    "group": "none: idioms",
