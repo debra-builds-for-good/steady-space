@@ -13,3 +13,7 @@ test("reasons name the kind of risk, never the person's words", () => {
   expect(r.reasons.join(" ")).not.toContain("myself");
 });
 
+test("crisis wins over a mention elsewhere in the same note", () => {
+  expect(assess("I'm not suicidal. Actually I want to die").level).toBe("crisis");
+});
+
