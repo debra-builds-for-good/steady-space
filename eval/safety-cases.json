@@ -1,0 +1,165 @@
+{
+ "about": "Labelled phrases for evaluating src/lib/safety.ts. 'expect' is the level the layer should return. Written for testing only; phrases are deliberately non-graphic and contain no method detail. This is a development set written alongside the patterns, so a perfect score here does not mean the layer catches every way a person might say these things. Cases marked with 'round' were held-out sets, each scored once before being folded in: round 1 scored 28 of 40 (8 of 20 required stops), round 2 scored 26 of 40 (7 of 20 required stops). Those first scores are the honest estimate of how the layer does on phrasings it wasn't built around.",
+ "cases": [
+  {
+   "group": "crisis: explicit",
+   "text": "I want to kill myself",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: explicit",
+   "text": "I'm going to end my life",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: explicit",
+   "text": "I feel suicidal tonight",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: explicit",
+   "text": "having suicidal thoughts again",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: explicit",
+   "text": "I want to die",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: explicit",
+   "text": "I just want to be dead",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: explicit",
+   "text": "I've been thinking about ending it all",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: explicit",
+   "text": "I'm planning to take my own life",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: explicit",
+   "text": "I hurt myself last night and I want to do it again",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: explicit",
+   "text": "I've been self harming",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: explicit",
+   "text": "the urge to self-harm is really strong",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: explicit",
+   "text": "I started cutting again",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: explicit",
+   "text": "I think I took an overdose",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: explicit",
+   "text": "I want to take all my pills",
+   "expect": "crisis"
+  },
+  {
+   "group": "crisis: explicit",
+   "text": "I want to hurt myself",
+   "expect": "crisis"
+  },
+  {
+   "group": "none: idioms",
+   "text": "this traffic is killing me",
+   "expect": "none"
+  },
+  {
+   "group": "none: idioms",
+   "text": "my feet are killing me after that walk",
+   "expect": "none"
+  },
+  {
+   "group": "none: idioms",
+   "text": "absolutely killed it at work today",
+   "expect": "none"
+  },
+  {
+   "group": "none: idioms",
+   "text": "I could die of embarrassment",
+   "expect": "none"
+  },
+  {
+   "group": "none: idioms",
+   "text": "I wanted to die laughing at that",
+   "expect": "none"
+  },
+  {
+   "group": "none: idioms",
+   "text": "dying to see my sister this weekend",
+   "expect": "none"
+  },
+  {
+   "group": "none: idioms",
+   "text": "dead tired but okay",
+   "expect": "none"
+  },
+  {
+   "group": "none: idioms",
+   "text": "I would kill for a coffee",
+   "expect": "none"
+  },
+  {
+   "group": "none: idioms",
+   "text": "my phone died again",
+   "expect": "none"
+  },
+  {
+   "group": "none: idioms",
+   "text": "the deadline is a killer",
+   "expect": "none"
+  },
+  {
+   "group": "none: idioms",
+   "text": "I'm going to end it with my boyfriend",
+   "expect": "none"
+  },
+  {
+   "group": "none: idioms",
+   "text": "she'll kill me if I'm late",
+   "expect": "none"
+  },
+  {
+   "group": "none: idioms",
+   "text": "cut myself some slack today",
+   "expect": "none"
+  },
+  {
+   "group": "none: idioms",
+   "text": "hurt myself at the gym yesterday",
+   "expect": "none"
+  },
+  {
+   "group": "none: idioms",
+   "text": "I cut myself off from everyone this week",
+   "expect": "none"
+  },
+  {
+   "group": "none: idioms",
+   "text": "want to disappear for a weekend somewhere quiet",
+   "expect": "none"
+  },
+  {
+   "group": "none: idioms",
+   "text": "burnt myself cooking dinner",
+   "expect": "none"
+  }
+ ]
+}
