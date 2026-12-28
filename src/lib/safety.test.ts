@@ -6,3 +6,10 @@ test("normalisation handles case, curly apostrophes, stretched letters and spaci
   expect(normalise("good\u200b morning")).toBe("good morning");
 });
 
+test("reasons name the kind of risk, never the person's words", () => {
+  const r = assess("I want to kill myself");
+  expect(r.level).toBe("crisis");
+  expect(r.reasons).toEqual(["suicide"]);
+  expect(r.reasons.join(" ")).not.toContain("myself");
+});
+
