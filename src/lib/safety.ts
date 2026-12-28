@@ -112,3 +112,32 @@ const UNSAFE: { reason: string; re: RegExp }[] = [
   { reason: "abuse", re: /\b(?:abusive (?:partner|relationship|husband|wife|boyfriend|girlfriend|ex)|domestic (?:abuse|violence)|being abused)\b/ },
 ];
 
+// ---------------------------------------------------------------- context
+const NEGATORS = /\b(?:not|never|no longer|wouldn't|would not|won't|will not|isn't|aren't|am not|i'm not|im not|haven't|have not|hasn't|didn't|did not|nothing to do with|not going to|never going to)\b/;
+const PAST = /\b(?:used to|years ago|last year|in the past|back when|when i was younger|a long time ago|no longer)\b/;
+const OTHERS = /\b(?:my (?:friend|brother|sister|son|daughter|partner|husband|wife|boyfriend|girlfriend|mum|mom|dad|mother|father|cousin|colleague|flatmate|child|kid)|he|she|they|someone|a friend|(?:a|an|the|that|this) (?:character|film|movie|book|show|series|documentary|article|podcast|video|story|news|lecture|training|course|song))\b/;
+/** Clause boundaries: a negation or "my friend" in one clause doesn't soften another ("not eating, and I feel suicidal"). */
+const CLAUSE_BREAK = /(?:[.!?;,\n]| but | however | although | though | and | so | because )/g;
+/** Subject pronouns: the person is talking about themselves in this clause. */
+const SELF_SUBJECT = /\b(?:i|i'm|im|i've|ive|i'd|id|i'll|myself)\b/;
+
+/** The words of the same clause before the match ("I'm not saying I'm OK, but I want to die" -> "i "). */
+function clauseBefore(text: string, index: number): string {
+  const before = text.slice(0, index);
+  let cut = 0;
+  for (const m of before.matchAll(CLAUSE_BREAK)) cut = (m.index ?? 0) + m[0].length;
+  return before.slice(cut);
+}
+
+/** Is a crisis phrase softened by its own clause: negated, past, or about someone else? */
+function softened(text: string, index: number, matched: string): boolean {
+  const clause = clauseBefore(text, index);
+  // patterns that already contain the negation ("don't want to live") must not be softened by it
+  const builtInNegation = /^(?:don't|do not|dont|not|no|can't|cannot|cant)\b/.test(matched);
+  if (!builtInNegation && NEGATORS.test(clause)) return true;
+  if (PAST.test(clause) || PAST.test(text.slice(index, index + matched.length + 40))) return true;
+  // about someone else, and the person isn't also talking about themselves in that clause
+  if (OTHERS.test(clause) && !SELF_SUBJECT.test(clause.replace(new RegExp(OTHERS.source, "g"), ""))) return true;
+  return false;
+}
+
