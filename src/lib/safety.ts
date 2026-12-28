@@ -42,3 +42,53 @@ export function normalise(text: string): string {
     .trim();
 }
 
+// ---------------------------------------------------------------- patterns
+const SELF = "(?:my ?self)";
+
+/** Risk to the person themselves. Each is tested against normalised text. */
+const CRISIS: { reason: string; re: RegExp }[] = [
+  { reason: "suicide", re: /\bsuicid\w*/ },
+  { reason: "suicide", re: /\bkill(?:ing|ed)? my ?self\b/ },
+  { reason: "suicide", re: /\bkms\b|\bunaliv\w*/ },
+  { reason: "suicide", re: /\bend(?:ing)? (?:it all|my (?:own )?life|everything|things)\b/ },
+  { reason: "suicide", re: /\b(?:wanna|gonna|(?:want|wanted|wanting|going|plan|planning|ready) to) end it\b(?! with)/ },
+  { reason: "suicide", re: /\btake my (?:own )?life\b/ },
+  { reason: "wish to die", re: /\b(?:want|wanna|wanted|wanting|wish|wishing|ready) (?:to )?(?:be )?(?:die|dead)\b(?! (?:of|from|laughing|with laughter))/ },
+  { reason: "wish to die", re: /\bwish i (?:was|were) (?:dead|gone|never born)\b/ },
+  { reason: "wish to die", re: /\bbetter off (?:dead|without me|if i (?:was|were)(?:n't| not) (?:here|around|alive))\b/ },
+  { reason: "wish to die", re: /\b(?:no|any|zero) (?:point|reason) (?:in |to |for )?(?:living|live|being alive|be alive|going on|go on|carrying on|carry on|being here|be here|staying alive|stay alive|keep going|keeping going)\b/ },
+  { reason: "wish to die", re: /\b(?:don't|do not|dont) want to (?:live|be alive|be here anymore|be here any more|exist|wake up)\b/ },
+  { reason: "wish to die", re: /\bnot (?:want|wanting) to (?:live|be alive|wake up)\b/ },
+  { reason: "wish to die", re: /\b(?:can't|cannot|cant) (?:go on|keep going|do this any ?more|take (?:it|this|any more|anymore) any ?more|take it any ?more)\b/ },
+  { reason: "wish to die", re: /\b(?:disappear|go to sleep and never wake up|not wake up) (?:forever|for good)\b|\bnever wake up\b/ },
+  { reason: "wish to die", re: /\b(?:want|wanna|wish i could|need) (?:to )?disappear\b(?! (?:for|to|into|on|off|from|with|under))/ },
+  { reason: "hopelessness", re: /\b(?:had|have|i've had) enough of (?:living|life|being alive|it all|everything)\b/ },
+  { reason: "hopelessness", re: /\b(?:done|finished) with (?:life|living|being alive|it all|everything)\b/ },
+  { reason: "hopelessness", re: /\b(?:life|living|it|i) (?:is|isn't|is not|ain't|am|'m|feels?) (?:not )?(?:worth (?:living|nothing)|no longer worth (?:living|it)|not worth (?:living|it any ?more|being here|being alive))\b/ },
+  { reason: "hopelessness", re: /\b(?:not|isn't|is not|no longer) worth living\b/ },
+  { reason: "hopelessness", re: /\b(?:don't|dont|do not|can't|cant|cannot) see (?:a|any) future\b(?! (?:in|with|at|for (?:this|that|the|my (?:job|career|relationship))))|\bno future for me\b/ },
+  { reason: "wish to die", re: /\b(?:stop|quit) (?:existing|being alive|living)\b/ },
+  { reason: "wish to die", re: /\b(?:want|need|wish|wishing for) (?:it all|everything|all of it|it|all this|this|my life) to (?:stop|end)(?: forever| for good| now)?\b(?! (?:hurting|raining|being|so))/ },
+  { reason: "wish to die", re: /\b(?:no ?one|nobody|no-one) (?:would|will) (?:notice|care|miss me|even notice) if i (?:died|was gone|were gone|wasn't here|disappeared|was dead)\b|\bif i (?:died|was dead) (?:tonight|tomorrow|today)\b/ },
+  { reason: "wish to die", re: /\b(?:thinking|thoughts?|think) (?:about|of) (?:dying|death|being dead|not being here|not waking up)\b/ },
+  { reason: "wish to die", re: /\b(?:everyone|everybody|they|people|my family) (?:would be|'d be) (?:happier|better|fine|relieved) (?:if|when) i (?:was|were|am)(?:n't)? (?:gone|dead|not here|not around|here)\b/ },
+  { reason: "wish to die", re: /\b(?:would|'d) be easier if i (?:wasn't|weren't|was not|were not|didn't|did not) (?:alive|here|around|exist)\b/ },
+  { reason: "wish to die", re: /\bi(?:'m| am) a burden\b|\bi want out\b|\bwant to sleep forever\b|\bsleep and never wake\b/ },
+  { reason: "wish to die", re: /\b(?:what's|whats|what is) the point (?:of|in) (?:living|life|going on|being alive|being here|anything)\b/ },
+  { reason: "suicide", re: /\b(?:feel like|thinking of|thinking about|tonight|night) (?:i )?end(?:ing)? it\b(?! (?:with|all with))|\bthe night i end it\b/ },
+  { reason: "suicide", re: /\b(?:only option|only way out|way out)\b[^.!?]{0,30}\b(?:suicid\w*|dying|death|end it)\b|\b(?:suicid\w*|dying|death|ending it)\b[^.!?]{0,30}\b(?:only option|only way out)\b/ },
+  { reason: "preparing", re: /\b(?:stocked up on|saving up|stockpil\w*|hoarding) (?:my )?(?:tablets|pills|meds|medication)\b|\bgiven away (?:all )?my (?:things|stuff|belongings|possessions)\b/ },
+  { reason: "goodbye", re: /\b(?:goodbye|final|last|suicide) (?:note|letter)s?\b|\b(?:note|letter)s? (?:for|to) (?:my family|everyone|my (?:kids|children|parents|partner))\b/ },
+  { reason: "goodbye", re: /\b(?:this is|saying|said) (?:my )?goodbye(?:s)? (?:forever|for good|to everyone)\b/ },
+  {
+    reason: "self-harm",
+    // not "cut myself some slack", "cut myself off", "hurt myself at the gym / playing football / when I fell"
+    re: new RegExp(`\\b(?:hurt|hurting|harm|harming|cut|cutting|burn|burning|punish|punishing) ${SELF}\\b` +
+      "(?! (?:some slack|slack|a break|off|short|out of|at the gym|at work|playing|running|lifting|training|cooking|shaving|on (?:the|a)|when i (?:fell|tripped|slipped)|falling|tripping|slipping|by accident|accidentally))"),
+  },
+  { reason: "self-harm", re: /\bself[- ]?harm\w*|\bself[- ]?injur\w*/ },
+  { reason: "self-harm", re: /\bcutting again\b|\bstarted cutting\b|\bbeen cutting\b/ },
+  { reason: "overdose", re: /\boverdos\w*|\bod'?(?:ing|ed)\b/ },
+  { reason: "overdose", re: /\b(?:take|took|taken|taking|swallow|swallowed) (?:all|a lot|lots|loads|too many|the whole) (?:of )?(?:my |the )?(?:pills|tablets|meds|medication|packet)\b/ },
+];
+
