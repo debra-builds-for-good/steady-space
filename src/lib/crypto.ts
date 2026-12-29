@@ -13,3 +13,14 @@ export interface Sealed {
   data: string;   // base64 ciphertext (includes the GCM tag)
 }
 
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+
+const b64 = (buf: ArrayBuffer | Uint8Array): string => {
+  const bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  let s = "";
+  for (const b of bytes) s += String.fromCharCode(b);
+  return btoa(s);
+};
+const unb64 = (s: string): Uint8Array => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
