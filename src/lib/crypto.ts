@@ -39,3 +39,9 @@ export function newSalt(): Uint8Array {
   return crypto.getRandomValues(new Uint8Array(16));
 }
 
+export async function seal(plain: string, key: CryptoKey, salt: Uint8Array): Promise<Sealed> {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, enc.encode(plain));
+  return { salt: b64(salt), iv: b64(iv), data: b64(data) };
+}
+
