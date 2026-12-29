@@ -9,3 +9,13 @@
 import { deriveKey, newSalt, open, saltOf, seal, WrongPassphrase, type Sealed, ITERATIONS } from "./crypto";
 import { MOODS, ENERGY, themeLabel } from "../data/checkin";
 
+export interface Entry {
+  id: string;
+  t: number;
+  mood: number | null;
+  energy: number | null;
+  themes: string[];
+  note: string;
+  helped?: string;
+}
+
