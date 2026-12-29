@@ -10,3 +10,8 @@ export interface CheckIn {
   note: string;
 }
 
+export type NextStep =
+  | { mode: "support"; context: SupportContext; heading: string; reason: "chosen" | "written" }
+  | { mode: "tools"; tools: ToolId[]; hint: string; support: SupportContext | null }
+  | { mode: "empty"; hint: string };
+
