@@ -23,3 +23,10 @@ test("tools match what was picked, at most two, each from the list", () => {
   if (r.mode === "tools") expect(r.tools).toEqual(["grounding", "urge"]);
 });
 
+test("mood alone picks gentle defaults", () => {
+  const low = nextStep(c({ mood: 1 }));
+  const good = nextStep(c({ mood: 4 }));
+  if (low.mode === "tools") expect(low.tools).toEqual(["small", "breathe"]);
+  if (good.mode === "tools") expect(good.tools).toEqual(["notice"]);
+});
+
