@@ -35,3 +35,7 @@ export async function deriveKey(passphrase: string, salt: Uint8Array, iterations
   );
 }
 
+export function newSalt(): Uint8Array {
+  return crypto.getRandomValues(new Uint8Array(16));
+}
+
