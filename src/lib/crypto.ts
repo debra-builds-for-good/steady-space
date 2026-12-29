@@ -51,3 +51,12 @@ export class WrongPassphrase extends Error {
   }
 }
 
+export async function open(sealed: Sealed, key: CryptoKey): Promise<string> {
+  try {
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(sealed.iv) }, key, unb64(sealed.data));
+    return dec.decode(plain);
+  } catch {
+    throw new WrongPassphrase();   // GCM authentication fails on a wrong key
+  }
+}
+
