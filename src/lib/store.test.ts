@@ -14,3 +14,17 @@ test("tab mode keeps nothing on the device", async () => {
   expect(await kv.get()).toBeUndefined();
 });
 
+test("device mode survives a reload; going back to tab mode removes it", async () => {
+  const kv = new IdbKV(`test-${++n}`);
+  const a = new Store(kv, 1000);
+  await a.init();
+  await a.add(entry());
+  await a.setMode("device");
+  const b = new Store(kv, 1000);
+  await b.init();
+  expect(b.mode).toBe("device");
+  expect(b.entries[0]?.note).toBe("walked the dog");
+  await b.setMode("tab");
+  expect(await kv.get()).toBeUndefined();
+});
+
