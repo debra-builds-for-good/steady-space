@@ -17,3 +17,9 @@ test("risk words in the note stop suggestions", () => {
   expect(nextStep(c({ note: "he hits me" }))).toMatchObject({ mode: "support", context: "unsafe" });
 });
 
+test("tools match what was picked, at most two, each from the list", () => {
+  const r = nextStep(c({ mood: 2, themes: ["memories", "cravings", "sleep"] }));
+  expect(r.mode).toBe("tools");
+  if (r.mode === "tools") expect(r.tools).toEqual(["grounding", "urge"]);
+});
+
