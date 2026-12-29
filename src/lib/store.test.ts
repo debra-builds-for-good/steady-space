@@ -67,3 +67,15 @@ test("locking forgets the entries in memory", async () => {
   await expect(s.add(entry())).rejects.toThrow(/Unlock/);
 });
 
+test("delete everything clears memory and the device", async () => {
+  const kv = new IdbKV(`test-${++n}`);
+  const s = new Store(kv, 1000);
+  await s.init();
+  await s.add(entry());
+  await s.setPassphrase("a long passphrase");
+  await s.deleteAll();
+  expect(s.entries).toEqual([]);
+  expect(s.mode).toBe("tab");
+  expect(await kv.get()).toBeUndefined();
+});
+
