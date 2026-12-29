@@ -56,3 +56,14 @@ test("short passphrases are refused", async () => {
   await expect(s.setPassphrase("short")).rejects.toThrow(/8 characters/);
 });
 
+test("locking forgets the entries in memory", async () => {
+  const s = fresh();
+  await s.init();
+  await s.add(entry());
+  await s.setPassphrase("a long passphrase");
+  s.lock();
+  expect(s.locked).toBe(true);
+  expect(s.entries).toEqual([]);
+  await expect(s.add(entry())).rejects.toThrow(/Unlock/);
+});
+
