@@ -5,3 +5,10 @@ test("needs at least two moods", () => {
   expect(reflection([{ mood: 2 }, { mood: null }])).toBe(NOT_YET);
 });
 
+test("describes direction in words and lists what helped", () => {
+  const r = reflection(EXAMPLE_WEEK);
+  expect(r).toContain("a little easier");
+  expect(r).toContain("Walk at lunch; Called my sister; Slept 7 hours");
+  expect(r).toContain("On the hardest days, you still checked in.");
+});
+
