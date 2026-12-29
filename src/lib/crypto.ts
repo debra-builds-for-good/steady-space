@@ -7,3 +7,9 @@
  */
 export const ITERATIONS = 600_000;
 
+export interface Sealed {
+  salt: string;   // base64
+  iv: string;     // base64
+  data: string;   // base64 ciphertext (includes the GCM tag)
+}
+
