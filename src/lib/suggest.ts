@@ -15,3 +15,5 @@ export type NextStep =
   | { mode: "tools"; tools: ToolId[]; hint: string; support: SupportContext | null }
   | { mode: "empty"; hint: string };
 
+export const EMPTY_HINT = "Pick how you're feeling, and Steady Space will suggest one small thing you could try. You can ignore it.";
+
