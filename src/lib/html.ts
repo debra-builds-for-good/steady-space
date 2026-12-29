@@ -9,3 +9,8 @@ export function q<T extends Element = HTMLElement>(root: ParentNode, sel: string
   return el;
 }
 
+export const prefersReducedMotion = (): boolean =>
+  typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let uid = 0;
+export const nextId = (prefix: string): string => `${prefix}-${++uid}`;
