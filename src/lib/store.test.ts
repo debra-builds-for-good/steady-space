@@ -90,3 +90,20 @@ test("export as text for a GP or therapist", async () => {
   expect(JSON.parse(s.exportJSON()).entries).toHaveLength(1);
 });
 
+test("using the tab only while locked never overwrites the encrypted entries", async () => {
+  const kv = new IdbKV(`test-${++n}`);
+  const a = new Store(kv, 1000);
+  await a.init();
+  await a.add(entry("kept safe"));
+  await a.setPassphrase("a long passphrase");
+  const b = new Store(kv, 1000);
+  await b.init();
+  b.continueInTab();
+  await b.add(entry("tab only"));
+  await expect(b.setMode("device")).rejects.toThrow(/still locked/);
+  await expect(b.setPassphrase("another passphrase")).rejects.toThrow(/still locked/);
+  const c = new Store(kv, 1000);
+  await c.init();
+  await c.unlock("a long passphrase");
+  expect(c.entries.map((e) => e.note)).toEqual(["kept safe"]);
+});
