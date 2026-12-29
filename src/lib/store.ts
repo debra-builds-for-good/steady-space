@@ -195,3 +195,4 @@ export class Store extends EventTarget {
   }
 }
 
+export { WrongPassphrase };
