@@ -19,3 +19,9 @@ export interface Entry {
   helped?: string;
 }
 
+export type Mode = "tab" | "device";
+
+type Vault =
+  | { version: 1; encrypted: false; entries: Entry[] }
+  | { version: 1; encrypted: true; sealed: Sealed };
+
