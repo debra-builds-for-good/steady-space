@@ -60,3 +60,4 @@ export async function open(sealed: Sealed, key: CryptoKey): Promise<string> {
   }
 }
 
+export const saltOf = (sealed: Sealed): Uint8Array => unb64(sealed.salt);
