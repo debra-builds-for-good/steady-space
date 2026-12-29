@@ -79,3 +79,14 @@ test("delete everything clears memory and the device", async () => {
   expect(await kv.get()).toBeUndefined();
 });
 
+test("export as text for a GP or therapist", async () => {
+  const s = fresh();
+  await s.init();
+  await s.add({ ...entry(), t: Date.UTC(2026, 11, 27, 9, 0) });
+  const txt = s.exportText();
+  expect(txt).toContain("Mood: Okay");
+  expect(txt).toContain("On my mind: Proud of something");
+  expect(txt).toContain("Helped: fresh air");
+  expect(JSON.parse(s.exportJSON()).entries).toHaveLength(1);
+});
+
