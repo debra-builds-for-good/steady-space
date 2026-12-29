@@ -12,3 +12,8 @@ test("describes direction in words and lists what helped", () => {
   expect(r).toContain("On the hardest days, you still checked in.");
 });
 
+test("never scores", () => {
+  const r = reflection([{ mood: 4 }, { mood: 1 }]);
+  expect(r).toContain("harder");
+  expect(r).not.toMatch(/\d/);
+});
