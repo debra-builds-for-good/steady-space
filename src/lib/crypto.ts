@@ -45,3 +45,9 @@ export async function seal(plain: string, key: CryptoKey, salt: Uint8Array): Pro
   return { salt: b64(salt), iv: b64(iv), data: b64(data) };
 }
 
+export class WrongPassphrase extends Error {
+  constructor() {
+    super("That passphrase doesn't open these entries.");
+  }
+}
+
