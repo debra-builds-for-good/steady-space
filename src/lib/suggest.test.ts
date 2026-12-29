@@ -30,3 +30,11 @@ test("mood alone picks gentle defaults", () => {
   if (good.mode === "tools") expect(good.tools).toEqual(["notice"]);
 });
 
+test("support stays visible on the hardest days and after a softened mention", () => {
+  const hard = nextStep(c({ mood: 0 }));
+  expect(hard.mode === "tools" && hard.support).toBe("crisis");
+  const mention = nextStep(c({ mood: 2, note: "I'm not suicidal, just tired" }));
+  expect(mention.mode === "tools" && mention.support).toBe("crisis");
+  const fine = nextStep(c({ mood: 3 }));
+  expect(fine.mode === "tools" && fine.support).toBe(null);
+});
