@@ -28,3 +28,25 @@ test("device mode survives a reload; going back to tab mode removes it", async (
   expect(await kv.get()).toBeUndefined();
 });
 
+test("a passphrase encrypts what's stored; the right one unlocks, a wrong one doesn't", async () => {
+  const kv = new IdbKV(`test-${++n}`);
+  const a = new Store(kv, 1000);
+  await a.init();
+  await a.add(entry("private words"));
+  await a.setPassphrase("correct horse");
+  const raw = JSON.stringify(await kv.get());
+  expect(raw).not.toContain("private words");             // ciphertext only
+  const b = new Store(kv, 1000);
+  await b.init();
+  expect(b.locked).toBe(true);
+  expect(b.entries).toEqual([]);
+  await expect(b.unlock("wrong horse")).rejects.toBeInstanceOf(WrongPassphrase);
+  await b.unlock("correct horse");
+  expect(b.entries[0]?.note).toBe("private words");
+  await b.add(entry("second"));
+  const c = new Store(kv, 1000);
+  await c.init();
+  await c.unlock("correct horse");
+  expect(c.entries.map((e) => e.note)).toEqual(["private words", "second"]);
+});
+
