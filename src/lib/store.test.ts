@@ -50,3 +50,9 @@ test("a passphrase encrypts what's stored; the right one unlocks, a wrong one do
   expect(c.entries.map((e) => e.note)).toEqual(["private words", "second"]);
 });
 
+test("short passphrases are refused", async () => {
+  const s = fresh();
+  await s.init();
+  await expect(s.setPassphrase("short")).rejects.toThrow(/8 characters/);
+});
+
