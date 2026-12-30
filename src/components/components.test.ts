@@ -76,3 +76,11 @@ test("a note with crisis words stops suggestions, and says why", async () => {
   expect(nextText(app)).toContain("because of something you wrote");
 });
 
+test("Really struggling keeps help visible next to the suggestions", async () => {
+  const app = await mount();
+  pick(app, "mood", "0");
+  expect(app.querySelectorAll("ss-tool").length).toBeGreaterThan(0);
+  expect(nextText(app)).toContain("If it gets too much");
+  expect(nextText(app)).toContain("116 123");
+});
+
