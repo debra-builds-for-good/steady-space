@@ -60,3 +60,16 @@ self.addEventListener("fetch", (e) => {
   };
 }
 
+export default defineConfig({
+  base: "./",
+  plugins: [privacyAndOffline()],
+  server: { port: 5175, strictPort: true },
+  preview: { port: 5175, strictPort: true },
+  build: { target: "es2022", sourcemap: false },
+  test: {
+    environment: "jsdom",
+    globals: true,
+    setupFiles: ["./src/test-setup.ts"],
+    include: ["src/**/*.test.ts", "eval/**/*.test.ts"],
+  },
+});
