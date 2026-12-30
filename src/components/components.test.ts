@@ -33,3 +33,11 @@ test("every control has a label and the page starts with an invitation, not a su
   expect(app.querySelectorAll("ss-tool")).toHaveLength(0);
 });
 
+test("themes bring matching tools, each saying why", async () => {
+  const app = await mount();
+  pick(app, "theme", "memories");
+  const tools = app.querySelectorAll("ss-tool");
+  expect([...tools].map((t) => t.getAttribute("tool"))).toEqual(["grounding"]);
+  expect(nextText(app)).toContain("Why this:");
+});
+
