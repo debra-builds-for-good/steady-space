@@ -164,3 +164,8 @@ The browser check (Chrome) confirmed:
 - there's no horizontal scroll at 390px
 - Esc pressed twice leaves the page
 
+## Future work
+
+- A small on-device model for the free-text check, evaluated against new held-out rounds, never against the tuned set.
+- Support services by region (Ireland, US), chosen by the person rather than detected.
+- Review by people with lived experience and by clinicians before any real use.
