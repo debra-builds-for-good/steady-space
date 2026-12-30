@@ -68,3 +68,11 @@ test("not feeling safe shows abuse helplines and the silent 999 option", async (
   expect(text).toContain("press 55");
 });
 
+test("a note with crisis words stops suggestions, and says why", async () => {
+  const app = await mount();
+  pick(app, "mood", "2");
+  await typeNote(app, "honestly i dont want to be here anymore");
+  expect(app.querySelectorAll("ss-tool")).toHaveLength(0);
+  expect(nextText(app)).toContain("because of something you wrote");
+});
+
