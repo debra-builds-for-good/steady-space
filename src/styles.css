@@ -128,3 +128,20 @@ input[type=password] { flex: 1 1 200px; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 22px 0; margin-top: 40px; border-top: 1px solid var(--ink); font: 11px var(--mono); color: var(--muted); }
 noscript p { background: var(--sheet); padding: 20px; }
 
+/* Responsive, reduced motion, forced colours */
+@media (max-width: 980px) { .app, .lowerapp { grid-template-columns: 1fr; } }
+@media (max-width: 680px) {
+  .wrap { padding: 0 16px; }
+  .card { padding: 20px 16px; }
+  .week { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topbar { align-items: stretch; }
+  .topbar .row { width: 100%; }
+  .topbar .btn { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+  .choices input:checked + span { outline: 3px solid CanvasText; }
+  .support { border-left-color: CanvasText; }
+}
