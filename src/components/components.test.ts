@@ -116,3 +116,15 @@ test("an empty check-in isn't saved", async () => {
   expect(app.querySelector("ss-checkin .status")!.textContent).toContain("Nothing to save yet");
 });
 
+test("delete everything needs a second press", async () => {
+  const app = await mount();
+  await app.store.add({ mood: 2, energy: null, themes: [], note: "" });
+  const del = () => app.querySelector<HTMLButtonElement>('ss-data [data-act="delete"]')!;
+  del().click();
+  expect(app.store.entries).toHaveLength(1);
+  expect(del().textContent).toBe("Press again to delete");
+  del().click();
+  await flush(); await flush();
+  expect(app.store.entries).toHaveLength(0);
+});
+
