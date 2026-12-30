@@ -112,3 +112,14 @@ input[type=password] { flex: 1 1 200px; }
 .day.latest { outline: 2px solid var(--ink); }
 .reflect { background: var(--soft); padding: 14px 16px; line-height: 1.6; margin: 0; }
 
+/* Data controls */
+.radio { display: grid; gap: 8px; margin: 6px 0 16px; }
+.radio label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; padding: 10px; background: var(--soft); border: 1px solid transparent; }
+.radio label:has(input:checked) { border-color: var(--ink); }
+.radio input { margin-top: 4px; accent-color: var(--ink); }
+.radio small { display: block; color: var(--muted); font-size: 12px; }
+.pass { margin: 0 0 16px; }
+.pass .hint { margin-bottom: 10px; }
+.msg { margin: 12px 0 0; min-height: 1.6em; }
+.unlock .row { margin-top: 4px; }
+
