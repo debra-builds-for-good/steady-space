@@ -1,0 +1,8 @@
+/* Steady Space. Tokens from the portfolio concept: paper, ink, one orange for focus and danger, sage for calm. */
+:root {
+  --paper: #d5d2c9; --ink: #22231f; --muted: #5c5d56; --line: #a8a79e; --orange: #cc471e;
+  --sheet: #e1dfd6; --sage: #b9beac; --sage-ink: #3f4a39; --calm: #c9cebd; --soft: #ecebe4;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+
