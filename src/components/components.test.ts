@@ -94,3 +94,17 @@ test("Need help now? works at any time and goes back", async () => {
   expect(app.querySelector('ss-tool[tool="notice"]')).toBeTruthy();
 });
 
+test("saving a check-in adds it to the week, with what helped, and escapes what was written", async () => {
+  const app = await mount();
+  pick(app, "mood", "3");
+  pick(app, "theme", "proud");
+  app.querySelector<HTMLTextAreaElement>('ss-tool[tool="notice"] textarea')!.value = "<b>a walk</b>";
+  app.querySelector<HTMLFormElement>("ss-checkin form")!.requestSubmit();
+  await flush(); await flush();
+  expect(app.store.entries).toHaveLength(1);
+  expect(app.querySelector("ss-week")!.textContent).toContain("Helped: <b>a walk</b>");
+  expect(app.querySelector("ss-week b b")).toBeNull();                 // shown as text, never as markup
+  expect(app.querySelector("ss-checkin .status")!.textContent).toBe("Saved in this tab.");
+  expect((app.querySelector("ss-checkin") as SsCheckin).value.mood).toBeNull(); // form cleared
+});
+
