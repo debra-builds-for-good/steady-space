@@ -26,3 +26,15 @@ The first run installs the packages. Every run then builds the app and opens it 
 | `npm run eval` | Print the safety evaluation, including the held-out results |
 | `npm run typecheck` | Strict TypeScript check |
 
+## What it does
+
+- **Check in.** Mood and energy are words, not scores. You can pick any of seven themes and add an optional note. Every question is optional.
+- **A gentle next step.** You get one or two tools matched to what you picked: 5-4-3-2-1 grounding, riding out an urge, slow breathing, one small thing, or noticing what helped. Each says *why* it appeared, and each can be ignored.
+- **Your week.** Shows your last seven check-ins in words, plus a short reflection on what seemed to help. There are no streaks, scores or diagnosis.
+- **Your data, your choice.**
+  - Entries stay in this tab only, or on this device.
+  - You can add an optional passphrase that encrypts them.
+  - You can copy or download a plain-text copy (for example, for a GP).
+  - You can delete everything, in two presses.
+- **Quick exit.** A button, or pressing Escape twice, blanks the page and replaces it with BBC Weather in history.
+
