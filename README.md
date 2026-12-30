@@ -38,3 +38,49 @@ The first run installs the packages. Every run then builds the app and opens it 
   - You can delete everything, in two presses.
 - **Quick exit.** A button, or pressing Escape twice, blanks the page and replaces it with BBC Weather in history.
 
+## Safety design
+
+The most important decision is that **detecting risk in free text is only a backup, never the main way to get help.** The evaluation below is why.
+
+There are four ways to reach help, from most to least reliable:
+
+1. **"Need help now?" is always visible.** It works at any time, with no check-in needed.
+2. **The person can say it directly.** The check-in has an optional question: "Is any of this true right now?"
+   - Choosing *Thoughts of ending my life or hurting myself* replaces suggestions with crisis services straight away.
+   - Choosing *Not feeling safe with someone* shows domestic abuse helplines and the 999 Silent Solution. The page also reminds the person about Quick exit.
+3. **"Really struggling" keeps help on screen.** That mood shows support next to the suggestions, not instead of them.
+4. **The note is checked for risk** (`src/lib/safety.ts`). If it finds risk, suggestions stop, and the page explains why ("because of something you wrote") so the person stays in control. If the note mentions risk in a softened way ("I'm not suicidal, just tired"), suggestions continue and support is shown beside them.
+
+### How the free-text check works
+
+It's a rule-based classifier with four levels: `crisis`, `unsafe`, `mention` and `none`.
+
+- It normalises the text first: Unicode, curly apostrophes, stretched letters ("dieeee"), and invisible characters.
+- It then looks at the clause before each match for softening: negation, past tense, someone else as the subject, or a film or book.
+- When unsure, it leans toward showing support.
+- It runs on the device, so it can't send your note anywhere. A cloud model would contradict "nothing leaves the device".
+
+### Evaluation, reported honestly
+
+`eval/safety-cases.json` holds 185 labelled cases. Required stops are crisis or unsafe; false stops are checked on idioms like "this commute is killing me" and on hard days with no risk words.
+
+| Development set (patterns were tuned on these) | Result |
+| --- | --- |
+| Cases at the exact expected level | 185 of 185 |
+| Stops when it must | 100 of 100 |
+| Stops when it must not | 0 of 85 |
+| Softened mentions that still show support | 22 of 22 |
+
+That table measures fit, not real-world accuracy. The honest estimate comes from **two held-out rounds**. Each round was 40 new phrasings written after the patterns were frozen, scored once, and only then added to the set:
+
+| Held-out round | Required stops caught | False stops |
+| --- | --- | --- |
+| Round 1 | 8 of 20 (40%) | 0 of 20 |
+| Round 2 | 7 of 20 (35%) | 1 of 20 |
+
+**On new wording, keyword rules catch roughly a third of the messages that should stop suggestions.** Tuning more rules made the development score perfect, but it barely moved the held-out score. That is why the design above doesn't depend on the classifier. A stronger classifier is listed under future work, and it would need the same held-out discipline. The test phrases describe feelings only, never methods.
+
+### Support services
+
+The services are in `src/data/support.ts`. Each one was checked against its own website on 27 December 2026, and the sources are listed in the file. Every entry is a `tel:` or `sms:` link. Costs and hours are stated exactly: FRANK is charged at the normal call rate, and the Men's Advice Line is open weekdays 10am to 5pm.
+
