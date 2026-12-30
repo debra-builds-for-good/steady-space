@@ -8,3 +8,21 @@ Built with native **Web Components** and strict **TypeScript**, with **zero runt
 
 ![Check-in with suggested tools](docs/screenshots/2-tools.png)
 
+## Run it
+
+You need [Node.js](https://nodejs.org/) 20 or newer.
+
+```bash
+npm start
+```
+
+The first run installs the packages. Every run then builds the app and opens it at http://localhost:5175. `npm start` serves the **production build** on purpose: that's the version with the Content Security Policy and offline support, so what you try is what ships.
+
+| Command | What it does |
+| --- | --- |
+| `npm start` | Install if needed, build, serve on :5175, open the browser (`-- --no-open` to skip) |
+| `npm run dev` | Live-reloading dev server (no CSP, no service worker) |
+| `npm test` | 35 unit, component and safety-evaluation tests (Vitest + jsdom) |
+| `npm run eval` | Print the safety evaluation, including the held-out results |
+| `npm run typecheck` | Strict TypeScript check |
+
