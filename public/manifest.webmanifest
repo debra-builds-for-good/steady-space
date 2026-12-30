@@ -1,0 +1,17 @@
+{
+  "name": "Steady Space",
+  "short_name": "Steady Space",
+  "description": "A private place to check in, try a small coping tool, and notice what helps. Nothing leaves your device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#d5d2c9",
+  "theme_color": "#d5d2c9",
+  "lang": "en-GB",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
