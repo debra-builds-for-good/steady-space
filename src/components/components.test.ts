@@ -59,3 +59,12 @@ test("choosing the safety option replaces suggestions with people to call", asyn
   expect(links).toEqual(["tel:999", "tel:111", "tel:116123", "sms:85258?&body=SHOUT"]);
 });
 
+test("not feeling safe shows abuse helplines and the silent 999 option", async () => {
+  const app = await mount();
+  pick(app, "theme", "unsafe_person");
+  const text = nextText(app);
+  expect(text).toContain("0808 2000 247");
+  expect(text).toContain("0808 801 0327");
+  expect(text).toContain("press 55");
+});
+
