@@ -128,3 +128,21 @@ test("delete everything needs a second press", async () => {
   expect(app.store.entries).toHaveLength(0);
 });
 
+test("locked entries ask for the passphrase before anything else", async () => {
+  const kv = new IdbKV(`ui-${++n}`);
+  const first = new Store(kv, 1000);
+  await first.init();
+  await first.add({ mood: 1, energy: null, themes: [], note: "secret" });
+  await first.setPassphrase("a long passphrase");
+  const app = new SsApp(new Store(kv, 1000));
+  document.body.append(app);
+  await app.store.init();
+  const unlock = app.querySelector<HTMLElement>("ss-unlock")!;
+  expect(unlock.hidden).toBe(false);
+  expect(app.querySelector("ss-week")!.textContent).not.toContain("secret");
+  unlock.querySelector<HTMLInputElement>("input")!.value = "a long passphrase";
+  unlock.querySelector<HTMLFormElement>("form")!.requestSubmit();
+  await new Promise((r) => setTimeout(r, 200));
+  expect(unlock.hidden).toBe(true);
+  expect(app.store.entries[0]?.note).toBe("secret");
+});
