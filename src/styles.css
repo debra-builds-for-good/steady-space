@@ -17,3 +17,9 @@ a { color: inherit; }
 .skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--paper); padding: 10px 14px; z-index: 10; }
 .skip:focus { top: 12px; }
 
+/* Page frame */
+.wrap { max-width: 1280px; margin: auto; padding: 0 40px; }
+.masthead { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; align-items: end; padding: 34px 0 22px; border-bottom: 1px solid var(--ink); }
+.masthead h1 { margin: 0; font-size: clamp(34px, 5vw, 56px); line-height: .95; letter-spacing: -2px; font-weight: 800; }
+.masthead p { margin: 0; max-width: 520px; color: #44463f; }
+
