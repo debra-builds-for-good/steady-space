@@ -1,0 +1,25 @@
+import { IdbKV, Store } from "../lib/store";
+import { SsApp } from "./ss-app";
+import type { SsCheckin } from "./ss-checkin";
+
+let n = 0;
+async function mount(): Promise<SsApp> {
+  const app = new SsApp(new Store(new IdbKV(`ui-${++n}`), 1000));
+  document.body.append(app);
+  await app.store.init();
+  return app;
+}
+const flush = () => new Promise((r) => setTimeout(r, 0));
+const pick = (root: ParentNode, name: string, value: string) => {
+  const input = root.querySelector<HTMLInputElement>(`input[name=${name}][value="${value}"]`)!;
+  input.checked = true;
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+};
+const typeNote = async (app: SsApp, text: string) => {
+  const t = app.querySelector<HTMLTextAreaElement>("#ss-note")!;
+  t.value = text;
+  t.dispatchEvent(new Event("input", { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 300));
+};
+const nextText = (app: SsApp) => app.querySelector("ss-next-step")!.textContent!.replace(/\s+/g, " ");
+
