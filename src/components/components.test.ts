@@ -108,3 +108,11 @@ test("saving a check-in adds it to the week, with what helped, and escapes what 
   expect((app.querySelector("ss-checkin") as SsCheckin).value.mood).toBeNull(); // form cleared
 });
 
+test("an empty check-in isn't saved", async () => {
+  const app = await mount();
+  app.querySelector<HTMLFormElement>("ss-checkin form")!.requestSubmit();
+  await flush();
+  expect(app.store.entries).toHaveLength(0);
+  expect(app.querySelector("ss-checkin .status")!.textContent).toContain("Nothing to save yet");
+});
+
