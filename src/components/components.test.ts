@@ -23,3 +23,13 @@ const typeNote = async (app: SsApp, text: string) => {
 };
 const nextText = (app: SsApp) => app.querySelector("ss-next-step")!.textContent!.replace(/\s+/g, " ");
 
+test("every control has a label and the page starts with an invitation, not a suggestion", async () => {
+  const app = await mount();
+  for (const input of app.querySelectorAll("input, textarea")) {
+    const labelled = input.closest("label") || app.querySelector(`label[for="${input.id}"]`);
+    expect(labelled, (input as HTMLInputElement).name).toBeTruthy();
+  }
+  expect(nextText(app)).toContain("Pick how you're feeling");
+  expect(app.querySelectorAll("ss-tool")).toHaveLength(0);
+});
+
