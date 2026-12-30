@@ -143,3 +143,24 @@ Accessibility:
 - `prefers-reduced-motion` and forced-colors modes are supported.
 - The layout works on phones (checked at 390px wide) up to wide desktops.
 
+## Tests
+
+- `npm test` runs 35 tests across the safety classifier, the suggestion engine, storage and encryption (with fake-indexeddb), the reflection, and the components in jsdom.
+- The component tests check that:
+  - labels are present
+  - safety choices replace tools
+  - typing doesn't reset a tool
+  - notes are escaped
+  - deleting needs two presses
+  - the unlock flow works
+- The safety evaluation test fails if any labelled case regresses.
+
+The browser check (Chrome) confirmed:
+
+- no console errors
+- no requests to other sites
+- IndexedDB holds only ciphertext after a passphrase is set
+- the app works offline after one visit
+- there's no horizontal scroll at 390px
+- Esc pressed twice leaves the page
+
