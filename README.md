@@ -84,3 +84,23 @@ That table measures fit, not real-world accuracy. The honest estimate comes from
 
 The services are in `src/data/support.ts`. Each one was checked against its own website on 27 December 2026, and the sources are listed in the file. Every entry is a `tel:` or `sms:` link. Costs and hours are stated exactly: FRANK is charged at the normal call rate, and the Men's Advice Line is open weekdays 10am to 5pm.
 
+## Privacy design
+
+- **No network.** The production build sets a Content Security Policy with `connect-src 'self'`, so the browser itself blocks any request to another site.
+  - The end-to-end check records every request and finds none leaving localhost.
+  - The policy also blocks `eval`.
+- **Tab-only by default.** Nothing is written until the person chooses "Keep on this device" (IndexedDB).
+- **Optional encryption.** Encryption uses AES-GCM 256 with a key derived by PBKDF2-SHA-256 (600,000 iterations, random salt), all through the browser's Web Crypto API.
+  - The passphrase and key are never stored. A forgotten passphrase means the entries are unrecoverable, and the page says so.
+  - "Lock now" forgets the key and the decrypted entries.
+  - If someone chooses "Use this tab only for now" while locked, the encrypted entries can't be overwritten.
+- **Offline.** A service worker, generated at build time, caches only the app's own files.
+- **No tracking.** There's no analytics, no fonts from a CDN, no referrer and no indexing.
+
+### Limits
+
+- Quick exit can't erase browser history that existed before it was pressed. For real safety, use a private or incognito window, and say so to people you share this with.
+- Encryption protects against someone reading the browser's storage. It doesn't protect against someone watching the screen while it's unlocked.
+- A plain-text download isn't encrypted, and the page says so when you download.
+- The support services are UK only.
+
