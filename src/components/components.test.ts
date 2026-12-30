@@ -50,3 +50,12 @@ test("stepping through a tool isn't reset by typing a note", async () => {
   expect(app.querySelector(".count")!.textContent).toBe("2 of 6");
 });
 
+test("choosing the safety option replaces suggestions with people to call", async () => {
+  const app = await mount();
+  pick(app, "theme", "sleep");
+  pick(app, "theme", "harm_thoughts");
+  expect(app.querySelectorAll("ss-tool")).toHaveLength(0);
+  const links = [...app.querySelectorAll<HTMLAnchorElement>("ss-next-step a.service")].map((a) => a.getAttribute("href"));
+  expect(links).toEqual(["tel:999", "tel:111", "tel:116123", "sms:85258?&body=SHOUT"]);
+});
+
