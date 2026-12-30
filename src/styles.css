@@ -53,3 +53,25 @@ ss-unlock { display: block; margin-bottom: 24px; }
 .soft { font-weight: 400; color: var(--muted); }
 .small { font-size: 14px; margin: 12px 0 0; }
 
+/* Check-in form */
+fieldset { border: 0; padding: 0; margin: 0 0 22px; min-width: 0; }
+legend, .label { display: block; font-weight: 700; margin-bottom: 10px; padding: 0; }
+.safety { border-top: 1px solid var(--line); padding-top: 18px; }
+.safety legend { float: left; width: 100%; }
+.safety legend + * { clear: both; }
+.safety .hint { margin-bottom: 10px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices label { position: relative; cursor: pointer; }
+.choices input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.choices span { display: block; padding: 10px 14px; border: 1px solid var(--line); background: var(--soft); font-size: 14px; min-height: 44px; line-height: 22px; }
+.choices input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.choices label:hover span { border-color: var(--ink); }
+.safety .choices input:checked + span { background: var(--sage-ink); border-color: var(--sage-ink); }
+
+textarea, input[type=password] { font: 15px/1.6 Arial, Helvetica, sans-serif; padding: 10px 12px; background: var(--soft); border: 1px solid var(--line); color: var(--ink); min-height: 44px; }
+textarea { width: 100%; min-height: 96px; resize: vertical; }
+textarea.short { min-height: 70px; }
+input[type=password] { flex: 1 1 200px; }
+.actions { margin-top: 16px; }
+.status { font: 12px var(--mono); color: var(--sage-ink); }
+
