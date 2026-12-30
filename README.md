@@ -104,3 +104,42 @@ The services are in `src/data/support.ts`. Each one was checked against its own 
 - A plain-text download isn't encrypted, and the page says so when you download.
 - The support services are UK only.
 
+## Architecture
+
+```
+src/
+  main.ts                 registers <ss-app> and, in production, the service worker
+  styles.css              design tokens from the portfolio concept
+  components/             light-DOM custom elements (no Shadow DOM, so labels, focus
+                          order and form semantics stay native)
+    ss-app.ts             wires everything to one Store
+    ss-topbar.ts          storage status, Need help now?, Quick exit, Esc x2
+    ss-checkin.ts         the form; emits checkin-change / checkin-save
+    ss-next-step.ts       tools or support; re-renders only when the result changes,
+                          so typing never resets a tool half way through
+    ss-tool.ts            one coping tool; breathing respects reduced motion
+    ss-support.ts         the service list for a context (crisis / unsafe / general)
+    ss-week.ts            last seven check-ins and the reflection
+    ss-data.ts            storage choice, passphrase, copy, download, delete
+    ss-unlock.ts          passphrase prompt when saved entries are locked
+  lib/
+    safety.ts             free-text risk classifier
+    suggest.ts            pure function: check-in -> next step
+    store.ts              tab / IndexedDB storage, lock state, exports
+    crypto.ts             AES-GCM + PBKDF2
+    reflect.ts            wording for the reflection
+  data/                   check-in options, tools, verified support services
+eval/                     labelled safety cases, evaluator, runner
+scripts/start.mjs         the npm start launcher
+vite.config.ts            CSP + service worker generation (build only)
+```
+
+Accessibility:
+
+- Every control is a native input with a label.
+- Touch targets are at least 44px, and keyboard focus is clearly visible.
+- There's a skip link.
+- Live regions announce changes.
+- `prefers-reduced-motion` and forced-colors modes are supported.
+- The layout works on phones (checked at 390px wide) up to wide desktops.
+
