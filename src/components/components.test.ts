@@ -84,3 +84,13 @@ test("Really struggling keeps help visible next to the suggestions", async () =>
   expect(nextText(app)).toContain("116 123");
 });
 
+test("Need help now? works at any time and goes back", async () => {
+  const app = await mount();
+  pick(app, "theme", "proud");
+  app.querySelector<HTMLButtonElement>('[data-act="help"]')!.click();
+  expect(nextText(app)).toContain("You don't have to wait until it's an emergency.");
+  expect(nextText(app)).toContain("0300 123 6600");
+  app.querySelector<HTMLButtonElement>('ss-next-step [data-act="close"]')!.click();
+  expect(app.querySelector('ss-tool[tool="notice"]')).toBeTruthy();
+});
+
