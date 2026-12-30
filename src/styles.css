@@ -45,3 +45,11 @@ a { color: inherit; }
 .lowerapp { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; margin-top: 24px; }
 ss-unlock { display: block; margin-bottom: 24px; }
 
+/* Cards */
+.card { background: var(--sheet); padding: 26px; }
+.card h3 { margin: 0 0 4px; font-size: 22px; letter-spacing: -.5px; line-height: 1.25; }
+.card h3:focus { outline: none; }
+.hint { font: 12px/1.6 var(--mono); color: var(--muted); margin: 0 0 18px; }
+.soft { font-weight: 400; color: var(--muted); }
+.small { font-size: 14px; margin: 12px 0 0; }
+
