@@ -102,3 +102,13 @@ input[type=password] { flex: 1 1 200px; }
 .silent { font-size: 14px; background: var(--calm); padding: 10px 12px; margin: 12px 0 0; }
 .checked { font: 11px var(--mono); color: var(--muted); margin: 10px 0 0; }
 
+/* Your week */
+.week { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 6px 0 14px; }
+.day { background: var(--soft); padding: 10px 8px; min-height: 120px; display: grid; align-content: start; gap: 6px; font-size: 12px; line-height: 1.35; }
+.day b { font: 11px var(--mono); color: var(--muted); font-weight: 400; }
+.day .mood { font-weight: 700; font-size: 13px; }
+.day .t { font: 11px var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.day .helped { color: var(--sage-ink); }
+.day.latest { outline: 2px solid var(--ink); }
+.reflect { background: var(--soft); padding: 14px 16px; line-height: 1.6; margin: 0; }
+
