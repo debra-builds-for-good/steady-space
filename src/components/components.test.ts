@@ -41,3 +41,12 @@ test("themes bring matching tools, each saying why", async () => {
   expect(nextText(app)).toContain("Why this:");
 });
 
+test("stepping through a tool isn't reset by typing a note", async () => {
+  const app = await mount();
+  pick(app, "theme", "cravings");
+  app.querySelector<HTMLButtonElement>('ss-tool [data-act="next"]')!.click();
+  expect(app.querySelector(".count")!.textContent).toBe("2 of 6");
+  await typeNote(app, "long day");
+  expect(app.querySelector(".count")!.textContent).toBe("2 of 6");
+});
+
